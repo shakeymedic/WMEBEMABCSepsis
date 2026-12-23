@@ -47,6 +47,25 @@
         }
     </style>
     <link rel="stylesheet" href="tailwind.bundle.css">
+
+    <!-- Click-to-play: outside players (YouTube, Spotify, SoundCloud) load only when asked for, so they set no cookies before then. -->
+    <style>
+        .ctp-button { display:flex; align-items:center; justify-content:center; gap:.6rem; width:100%; min-height:88px; padding:1rem; border:2px dashed #93c5fd; border-radius:12px; background:#eff6ff; color:#1e3a8a; font-weight:700; font-size:1rem; cursor:pointer; text-align:center; }
+        .ctp-button:hover, .ctp-button:focus-visible { background:#dbeafe; border-style:solid; }
+        .ctp-button small { display:block; font-weight:500; color:#475569; font-size:.8rem; }
+        .ctp-video { position:absolute; inset:0; height:100%; border-radius:0; }
+    </style>
+    <script>
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.ctp-button');
+            if (!btn) return;
+            var frame = btn.nextElementSibling;
+            if (!frame || !frame.dataset.src) return;
+            frame.src = frame.dataset.src;
+            frame.hidden = false;
+            btn.remove();
+        });
+    </script>
 </head>
 <body class="antialiased text-gray-800">
 
@@ -209,14 +228,16 @@
             <div class="card p-6 lg:col-span-3">
                 <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center"><i class="ph-bold ph-video mr-3 text-blue-600"></i>Video Summary</h2>
                 <div class="responsive-iframe-container rounded-lg shadow-inner overflow-hidden">
-                    <iframe src="https://www.youtube.com/embed/eQkQjr3cvDw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <button type="button" class="ctp-button ctp-video"><span>&#9654; Play the video summary<small>Loads the player from YouTube</small></span></button>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/eQkQjr3cvDw?autoplay=1" hidden title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 </div>
             </div>
             
             <!-- Podcast Player Card -->
             <div class="card p-6 lg:col-span-3">
                 <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center"><i class="ph-bold ph-microphone mr-3 text-blue-600"></i>Podcast</h2>
-                <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2194800223&color=%231e3a8a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+                <button type="button" class="ctp-button"><span>&#9654; Play the podcast<small>Loads the player from SoundCloud</small></span></button>
+                    <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2194800223&color=%231e3a8a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true" hidden></iframe>
             </div>
 
             <!-- Further Resources Card -->
